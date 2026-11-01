@@ -1,0 +1,71 @@
+header.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 1200;
+}
+
+.site-header .header-container {
+  grid-template-columns: minmax(160px, max-content) minmax(0, 1fr) max-content;
+  gap: 18px;
+}
+
+.site-header .logo {
+  padding-left: 24px;
+}
+
+.site-header .logo-icon {
+  width: 88px;
+  height: 88px;
+  background: transparent;
+  box-shadow: none;
+  border-radius: 0;
+  overflow: visible;
+}
+
+.site-header .logo-icon::before {
+  content: none;
+  animation: none;
+}
+
+.site-header .logo-icon img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+}
+
+@media (max-width: 560px) {
+  .site-header .logo-icon {
+    width: 72px;
+    height: 72px;
+  }
+}
+
+.site-header .user-area {
+  justify-self: start;
+  padding-right: 58px;
+}
+
+.site-header .user-profile {
+  min-width: 0;
+  max-width: 280px;
+}
+
+.site-header .user-info {
+  min-width: 0;
+  max-width: 160px;
+  align-items: center;
+  text-align: center;
+}
+
+.site-header .user-name {
+  white-space: normal;
+  word-break: break-word;
+  overflow-wrap: anywhere;
+  line-height: 1.2;
+}
+
+body.pomodoro-mode > div > header {
+  visibility: hidden;
+  pointer-events: none;
+}

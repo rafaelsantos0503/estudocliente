@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-labelledby="title desc">
+  <title id="title">Imagem indisponivel</title>
+  <desc id="desc">Placeholder para concursos sem imagem.</desc>
+  <defs>
+    <linearGradient id="g" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#E8EAF3" />
+      <stop offset="100%" stop-color="#DDE1EC" />
+    </linearGradient>
+  </defs>
+  <rect x="1.5" y="1.5" width="61" height="61" rx="12" fill="url(#g)" stroke="#C6CDDA" stroke-width="3" />
+  <circle cx="24" cy="24" r="6" fill="#A2ADC2" />
+  <path d="M11 46l12-12a3 3 0 014.242 0L34 40.758a3 3 0 004.242 0L42 37a3 3 0 014.242 0L53 44v4H11z" fill="#8C98AF" />
+</svg>

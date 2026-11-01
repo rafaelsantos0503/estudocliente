@@ -1,0 +1,36 @@
+<svg width="320" height="220" viewBox="0 0 320 220" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="blob" x1="72" y1="44" x2="248" y2="184" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#F0E9FF"/>
+      <stop offset="1" stop-color="#E4F8F1"/>
+    </linearGradient>
+    <linearGradient id="moon" x1="118" y1="68" x2="166" y2="120" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#A176FF"/>
+      <stop offset="1" stop-color="#6A5AF9"/>
+    </linearGradient>
+  </defs>
+
+  <ellipse cx="160" cy="120" rx="112" ry="76" fill="url(#blob)"/>
+  <ellipse cx="160" cy="186" rx="78" ry="10" fill="#DDD6FE" fill-opacity="0.7"/>
+
+  <circle cx="104" cy="70" r="5" fill="#C4B5FD"/>
+  <circle cx="225" cy="74" r="4" fill="#A7F3D0"/>
+  <circle cx="238" cy="126" r="3.5" fill="#C4B5FD"/>
+
+  <path d="M206 60L208.8 66.2L215 69L208.8 71.8L206 78L203.2 71.8L197 69L203.2 66.2L206 60Z" fill="#8B5CF6"/>
+  <path d="M82 106L84 110.6L88.6 112.6L84 114.6L82 119.2L80 114.6L75.4 112.6L80 110.6L82 106Z" fill="#34D399"/>
+
+  <path d="M148 80C148 68.9543 139.046 60 128 60C116.954 60 108 68.9543 108 80C108 91.0457 116.954 100 128 100C129.781 100 131.509 99.7675 133.154 99.3309C127.612 96.7469 123.778 91.1289 123.778 84.6154C123.778 75.6649 130.97 68.3964 139.889 68.2737C137.028 63.2186 132.005 60 126.222 60C138.247 60 148 68.9543 148 80Z" fill="url(#moon)"/>
+
+  <path d="M105 137C105 126.507 113.507 118 124 118H188C198.493 118 207 126.507 207 137C207 147.493 198.493 156 188 156H124C113.507 156 105 147.493 105 137Z" fill="white"/>
+  <path d="M95 145C95 136.163 102.163 129 111 129H204C212.837 129 220 136.163 220 145C220 153.837 212.837 161 204 161H111C102.163 161 95 153.837 95 145Z" fill="white"/>
+  <path d="M123 130C128.523 130 133 125.523 133 120C133 114.477 128.523 110 123 110C117.477 110 113 114.477 113 120C113 125.523 117.477 130 123 130Z" fill="white"/>
+  <path d="M186 126C190.971 126 195 121.971 195 117C195 112.029 190.971 108 186 108C181.029 108 177 112.029 177 117C177 121.971 181.029 126 186 126Z" fill="white"/>
+
+  <path d="M126 146C136.667 141.333 147.333 139 158 139C168.667 139 179.333 141.333 190 146" stroke="#8B5CF6" stroke-width="4" stroke-linecap="round"/>
+  <circle cx="141" cy="148" r="4" fill="#8B5CF6"/>
+  <circle cx="176" cy="148" r="4" fill="#34D399"/>
+
+  <path d="M116 174C122.667 169.333 129.333 167 136 167C142.667 167 149.333 169.333 156 174" stroke="#C4B5FD" stroke-width="3" stroke-linecap="round"/>
+  <path d="M165 173C170.333 169 175.667 167 181 167C186.333 167 191.667 169 197 173" stroke="#A7F3D0" stroke-width="3" stroke-linecap="round"/>
+</svg>

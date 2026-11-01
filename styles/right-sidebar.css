@@ -1,0 +1,38 @@
+.right-sidebar .sidebar-mini-menu {
+  background: var(--ds-surface);
+  border: 1px solid var(--ds-border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-sm);
+  padding: 10px 8px;
+}
+
+.right-sidebar .mini-menu-btn,
+.right-sidebar .mini-menu-link {
+  border-radius: 12px;
+  transition: background var(--transition-fast), color var(--transition-fast), box-shadow var(--transition-fast);
+}
+
+.right-sidebar .mini-menu-btn:hover,
+.right-sidebar .mini-menu-link:hover {
+  background: rgba(79, 107, 255, 0.12);
+}
+
+.right-sidebar .mini-menu-btn i,
+.right-sidebar .mini-menu-link i,
+.right-sidebar .mini-menu-btn:hover i,
+.right-sidebar .mini-menu-link:hover i {
+  color: inherit;
+}
+
+.right-sidebar .sidebar-card h3 {
+  color: var(--ds-text);
+}
+
+.right-sidebar .sidebar-card h3 i {
+  color: var(--brand-blue-violet);
+}
+
+.right-sidebar .tips-list li {
+  color: var(--ds-muted);
+}
+

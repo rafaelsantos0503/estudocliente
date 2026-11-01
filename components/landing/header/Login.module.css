@@ -1,0 +1,788 @@
+.dropdownTrigger {
+  border-radius: 999px;
+}
+
+.headerLoginWrapper {
+  display: inline-flex;
+  align-items: center;
+}
+
+.triggerIcon {
+  height: 1rem;
+  width: 1rem;
+}
+
+.dropdownContent {
+  width: min(520px, 92vw);
+  border: 0;
+  background: transparent;
+  padding: 0;
+  box-shadow: none;
+}
+
+.dropdownCard {
+  width: 100%;
+  border-color: rgba(37, 99, 235, 0.18);
+  background:
+    radial-gradient(900px 500px at 20% 0%, rgba(79, 107, 255, 0.14), transparent 60%),
+    radial-gradient(900px 500px at 90% 10%, rgba(139, 76, 255, 0.12), transparent 55%),
+    var(--ds-surface);
+  box-shadow: var(--shadow-lg);
+}
+
+.dropdownContentInner {
+  padding: var(--space-5);
+}
+
+.panelHeader {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+}
+
+.dropdownTitle {
+  color: var(--ds-text);
+  font-size: var(--font-size-h5);
+  font-weight: var(--font-weight-semibold);
+  line-height: var(--line-height-h5);
+  letter-spacing: var(--tracking-h5);
+}
+
+.dropdownDescription {
+  color: var(--ds-muted);
+  font-size: var(--font-size-small);
+  font-weight: var(--font-weight-semibold);
+  line-height: var(--line-height-small);
+}
+
+.dropdownFormSlot {
+  margin-top: var(--space-5);
+}
+
+.pageShell {
+  position: relative;
+  min-height: 100vh;
+  width: 100%;
+  overflow: hidden;
+  background: #ffffff;
+}
+
+.pageGlowLeft,
+.pageGlowRight {
+  pointer-events: none;
+  position: absolute;
+  display: none;
+  height: 18rem;
+  width: 18rem;
+  border-radius: 999px;
+  filter: blur(120px);
+}
+
+.pageGlowLeft {
+  left: -8rem;
+  top: -8rem;
+  background: rgba(79, 107, 255, 0.18);
+}
+
+.pageGlowRight {
+  right: -6rem;
+  top: 6rem;
+  background: rgba(139, 76, 255, 0.16);
+}
+
+.mobilePage {
+  position: relative;
+  margin-inline: auto;
+  display: flex;
+  min-height: 100dvh;
+  width: 100%;
+  max-width: 430px;
+  align-items: center;
+  justify-content: center;
+  padding-inline: var(--space-6);
+  padding-top: max(24px, calc(env(safe-area-inset-top) + 16px));
+  padding-bottom: max(24px, calc(env(safe-area-inset-bottom) + 16px));
+}
+
+.mobilePageInner {
+  width: 100%;
+  max-width: 360px;
+}
+
+.mobileSignup {
+  margin-top: var(--space-10);
+  color: var(--ds-muted);
+  text-align: center;
+  font-size: var(--font-size-body-sm);
+  line-height: var(--line-height-body-sm);
+}
+
+.mobileSignupLink {
+  color: #3f56e0;
+  font-weight: var(--font-weight-semibold);
+  transition: color 0.2s ease;
+}
+
+.mobileSignupLink:hover {
+  color: #2f43c7;
+}
+
+.desktopPage {
+  position: relative;
+  margin-inline: auto;
+  display: none;
+  min-height: 100vh;
+  width: 100%;
+  flex-direction: column;
+  justify-content: center;
+  padding: 40px 24px;
+}
+
+.desktopFrame {
+  margin-inline: auto;
+  width: 100%;
+  max-width: 1552px;
+  border-radius: 32px;
+  background: var(--ds-surface);
+  box-shadow: 0 30px 80px rgba(15, 23, 42, 0.24);
+  outline: 1px solid var(--ds-border);
+}
+
+.desktopFrameInner {
+  padding: 32px 24px;
+}
+
+.desktopHeader {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: var(--space-1);
+}
+
+.brandMark {
+  position: relative;
+  height: 60px;
+  width: 60px;
+  overflow: hidden;
+}
+
+.brandImage {
+  object-fit: cover;
+}
+
+.brandName {
+  color: var(--ds-text);
+  font-family: var(--font-sans);
+  font-size: 1.125rem;
+  font-weight: var(--font-weight-semibold);
+  line-height: 1.5rem;
+}
+
+.desktopGrid {
+  margin-top: 32px;
+  display: grid;
+  gap: 32px;
+}
+
+.desktopWelcome {
+  order: 2;
+  display: none;
+  padding-top: 24px;
+  row-gap: 24px;
+}
+
+.desktopWelcomeText {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.desktopHeadline {
+  color: var(--ds-text);
+  font-family: var(--font-sans);
+  font-size: 38px;
+  font-weight: var(--font-weight-semibold);
+  line-height: 1.05;
+}
+
+.desktopHeadlineBreak {
+  display: block;
+}
+
+.desktopLead {
+  max-width: 28rem;
+  color: var(--ds-muted);
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+}
+
+.desktopSignup {
+  color: var(--ds-muted);
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+}
+
+.desktopSignupLink {
+  color: var(--ds-text);
+  font-weight: var(--font-weight-semibold);
+  text-decoration-line: underline;
+  text-decoration-color: var(--ds-primary);
+  text-underline-offset: 4px;
+}
+
+.notebookImageSlot {
+  position: relative;
+  display: none;
+  height: 240px;
+  width: 240px;
+}
+
+.desktopHero {
+  order: 3;
+  display: none;
+  justify-content: center;
+}
+
+.desktopHeroImageSlot {
+  position: relative;
+  height: 390px;
+  width: min(380px, 86vw);
+}
+
+.containImage {
+  object-fit: contain;
+}
+
+.loginColumn {
+  order: 1;
+}
+
+.desktopPanel,
+.mobilePanel {
+  width: 100%;
+}
+
+.desktopPanelInner {
+  padding: var(--space-6);
+}
+
+.desktopPanelTitle {
+  color: var(--ds-text);
+  font-family: var(--font-sans);
+  font-size: var(--font-size-h2);
+  font-weight: var(--font-weight-semibold);
+  line-height: var(--line-height-h2);
+  letter-spacing: var(--tracking-h2);
+}
+
+.desktopPanelDescription {
+  color: var(--ds-muted);
+  font-size: var(--font-size-small);
+  line-height: var(--line-height-small);
+}
+
+.desktopFormSlot {
+  margin-top: var(--space-6);
+}
+
+.mobilePanelHeader {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.mobileLogoSlot {
+  margin-bottom: var(--space-7);
+  display: flex;
+  justify-content: center;
+}
+
+.mobileLogo {
+  height: 200px;
+  width: 200px;
+  object-fit: contain;
+  filter: drop-shadow(0 16px 28px rgba(95, 89, 255, 0.18));
+}
+
+.mobileTitle {
+  color: var(--ds-text);
+  font-family: var(--font-sans);
+  font-size: var(--font-size-h1);
+  font-weight: var(--font-weight-bold);
+  line-height: var(--line-height-h1);
+  letter-spacing: var(--tracking-h1);
+}
+
+.mobileDescription {
+  margin-top: var(--space-2);
+  color: var(--ds-muted);
+  font-size: var(--font-size-body-sm);
+  line-height: var(--line-height-body-sm);
+}
+
+.mobileFormSlot {
+  margin-top: var(--space-10);
+}
+
+.alert {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-2);
+  border: 1px solid;
+  border-radius: 0.75rem;
+  padding: var(--space-3);
+  font-size: var(--font-size-small);
+  font-weight: var(--font-weight-semibold);
+  line-height: var(--line-height-small);
+}
+
+.alertDropdown,
+.alertPage {
+  margin-top: var(--space-4);
+}
+
+.alertMobile {
+  margin-top: var(--space-6);
+}
+
+.alertError {
+  border-color: rgba(239, 68, 68, 0.4);
+  background: rgba(239, 68, 68, 0.1);
+  color: #b91c1c;
+}
+
+.alertMobile.alertError {
+  border-color: #f8d2d7;
+  background: #fff4f5;
+  color: #b42318;
+}
+
+.alertSuccess {
+  border-color: rgba(16, 185, 129, 0.4);
+  background: rgba(16, 185, 129, 0.1);
+  color: #065f46;
+}
+
+.alertNeutral {
+  border-color: var(--ds-border);
+  background: var(--ds-surface-2);
+  color: var(--ds-text);
+}
+
+.alertIcon {
+  margin-top: 0.125rem;
+  height: 1rem;
+  width: 1rem;
+}
+
+.alertMessage {
+  min-width: 0;
+}
+
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.formMobile {
+  gap: var(--space-5);
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.srOnly {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border-width: 0;
+}
+
+.inputShell {
+  position: relative;
+}
+
+.mobileInputIcon {
+  pointer-events: none;
+  position: absolute;
+  left: var(--space-4);
+  top: 50%;
+  height: 18px;
+  width: 18px;
+  transform: translateY(-50%);
+  color: #a0a7b7;
+}
+
+.input {
+  height: 2.75rem;
+  border: 1px solid var(--ds-border);
+  border-radius: 1rem;
+  background: var(--ds-surface-2);
+  padding-inline: var(--space-4);
+  color: var(--ds-text);
+  font-size: var(--font-size-body);
+  line-height: var(--line-height-body);
+  transition:
+    border-color 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.input::placeholder {
+  color: var(--ds-muted);
+}
+
+.input:focus {
+  border-color: var(--ds-primary);
+}
+
+.input:focus-visible {
+  outline: none;
+  box-shadow:
+    0 0 0 2px var(--ds-primary),
+    0 0 0 4px var(--ds-surface);
+}
+
+.inputWithAction {
+  padding-right: 3rem;
+}
+
+.mobileInput {
+  height: 3.5rem;
+  border-color: #e6eaf2;
+  border-radius: 18px;
+  background: #ffffff;
+  padding-left: 3rem;
+  padding-right: var(--space-4);
+  color: #1f2a44;
+  font-size: 1rem;
+  font-weight: var(--font-weight-medium);
+  line-height: 1.35;
+  box-shadow: 0 10px 30px rgba(29, 41, 79, 0.06);
+}
+
+.mobileInput:focus-visible {
+  box-shadow: 0 0 0 4px rgba(91, 92, 255, 0.14);
+}
+
+.inputError {
+  border-color: #ef4444;
+}
+
+.inputError:focus-visible {
+  box-shadow:
+    0 0 0 2px #ef4444,
+    0 0 0 4px var(--ds-surface);
+}
+
+.mobileInput.inputError {
+  border-color: #f87171;
+}
+
+.mobileInput.inputError:focus-visible {
+  box-shadow: 0 0 0 4px #fee2e2;
+}
+
+.iconButton {
+  position: absolute;
+  right: var(--space-3);
+  top: 50%;
+  border-radius: 999px;
+  padding: var(--space-1);
+  transform: translateY(-50%);
+  color: var(--ds-muted);
+  transition: color 0.2s ease;
+}
+
+.iconButton:hover {
+  color: var(--ds-text);
+}
+
+.iconButton:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 2px var(--ds-primary);
+}
+
+.mobileIconButton {
+  color: #a0a7b7;
+}
+
+.mobileIconButton:hover {
+  color: #67728a;
+}
+
+.formIcon {
+  height: 1rem;
+  width: 1rem;
+}
+
+.fieldError {
+  color: #dc2626;
+  font-size: 0.75rem;
+  font-weight: var(--font-weight-semibold);
+  line-height: 1rem;
+}
+
+.forgotPassword {
+  display: flex;
+  justify-content: flex-end;
+  font-size: var(--font-size-ui);
+  line-height: var(--line-height-ui);
+}
+
+.forgotPasswordMobile {
+  margin-top: var(--space-1);
+  justify-content: center;
+}
+
+.forgotPasswordLink {
+  color: var(--ds-text);
+  font-size: 0.75rem;
+  font-weight: var(--font-weight-semibold);
+  line-height: 1rem;
+  text-decoration-line: underline;
+  text-decoration-color: var(--ds-primary);
+  text-underline-offset: 4px;
+}
+
+.forgotPasswordLinkMobile {
+  color: #3f56e0;
+  font-size: var(--font-size-ui);
+  line-height: var(--line-height-ui);
+  text-decoration-line: none;
+}
+
+.forgotPasswordLinkMobile:hover {
+  color: #2f43c7;
+}
+
+.formActions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: var(--space-2);
+}
+
+.formActionsMobile {
+  margin-top: var(--space-1);
+}
+
+.submitButton {
+  height: 2.75rem;
+  border-radius: 999px;
+  padding-inline: var(--space-6);
+}
+
+.submitButtonPage,
+.submitButtonMobile {
+  height: 3rem;
+  width: 100%;
+  border: 0 !important;
+  background: #111111 !important;
+  background-image: none !important;
+  color: #ffffff !important;
+  font-size: var(--font-size-ui);
+  font-weight: var(--font-weight-semibold);
+  line-height: var(--line-height-ui);
+  box-shadow: 0 18px 36px rgba(17, 17, 17, 0.16);
+}
+
+.submitButtonMobile {
+  border-radius: 16px;
+}
+
+.submitButtonPage:hover,
+.submitButtonMobile:hover {
+  background: #000000 !important;
+  background-image: none !important;
+  filter: none !important;
+}
+
+.submitButtonPage:active,
+.submitButtonMobile:active {
+  filter: none !important;
+}
+
+.spinner {
+  height: 1rem;
+  width: 1rem;
+  animation: loginSpin 1s linear infinite;
+}
+
+.renewalBackdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 120;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(15, 23, 42, 0.8);
+  padding-inline: var(--space-4);
+}
+
+.renewalCard {
+  width: 100%;
+  max-width: 28rem;
+  border-color: var(--ds-border);
+  background: #ffffff;
+  box-shadow: 0 22px 50px rgba(15, 23, 42, 0.35);
+}
+
+.renewalContent {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  padding: var(--space-6);
+}
+
+.renewalBadge {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  width: max-content;
+  border: 1px solid #fde68a;
+  border-radius: 999px;
+  background: #fffbeb;
+  padding: var(--space-1) var(--space-3);
+  color: #92400e;
+  font-size: var(--font-size-ui);
+  line-height: var(--line-height-ui);
+}
+
+.renewalBadgeIcon {
+  height: 1rem;
+  width: 1rem;
+}
+
+.renewalText {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+}
+
+.renewalTitle {
+  color: var(--ds-text);
+  font-size: var(--font-size-h4);
+  font-weight: var(--font-weight-semibold);
+  line-height: var(--line-height-h4);
+  letter-spacing: var(--tracking-h4);
+}
+
+.renewalCopy {
+  color: var(--ds-muted);
+  font-size: var(--font-size-small);
+  line-height: var(--line-height-small);
+}
+
+.renewalEmail {
+  color: var(--ds-text);
+  font-weight: var(--font-weight-semibold);
+}
+
+.renewalActions {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.renewalAction {
+  width: 100%;
+}
+
+@keyframes loginSpin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (min-width: 640px) {
+  .dropdownContentInner {
+    padding: var(--space-6);
+  }
+
+  .desktopFrameInner {
+    padding: 48px;
+  }
+
+  .desktopGrid {
+    margin-top: 48px;
+    gap: 40px;
+  }
+
+  .desktopHeadline {
+    font-size: 48px;
+  }
+
+  .notebookImageSlot {
+    height: 280px;
+    width: 280px;
+  }
+
+  .desktopPanelInner {
+    padding: var(--space-8);
+  }
+
+  .renewalActions {
+    flex-direction: row;
+  }
+}
+
+@media (min-width: 1024px) {
+  .pageGlowLeft,
+  .pageGlowRight {
+    display: block;
+  }
+
+  .mobilePage {
+    display: none;
+  }
+
+  .desktopPage {
+    display: flex;
+  }
+
+  .desktopGrid {
+    margin-top: 170px;
+    grid-template-columns: 1.1fr 1fr 1.2fr;
+    align-items: start;
+    gap: 48px;
+  }
+
+  .desktopWelcome {
+    order: 1;
+    display: block;
+    row-gap: 32px;
+  }
+
+  .notebookImageSlot {
+    display: block;
+  }
+
+  .desktopHero {
+    order: 2;
+    display: flex;
+    padding-top: var(--space-4);
+  }
+
+  .loginColumn {
+    order: 3;
+    min-height: 660px;
+  }
+}
