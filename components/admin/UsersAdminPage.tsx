@@ -27,6 +27,7 @@ type AdminUser = {
   role: UserRole | "outro"
   first_access: boolean
   created_at: string
+  last_access_at: string | null
 }
 
 type UsersResponse = {
@@ -54,6 +55,23 @@ const getErrorMessage = (error: unknown, fallback: string) =>
 const formatDate = (value: string) => {
   const date = new Date(value)
   return Number.isFinite(date.getTime()) ? date.toLocaleDateString("pt-BR") : ""
+}
+
+const MINUTE_MS = 60 * 1000
+const HOUR_MS = 60 * MINUTE_MS
+const DAY_MS = 24 * HOUR_MS
+
+// O backend grava o acesso no máximo a cada 10 minutos, então "agora há pouco" cobre esse intervalo.
+const formatLastAccess = (value: string | null) => {
+  if (!value) return "Nunca acessou"
+  const date = new Date(value)
+  if (!Number.isFinite(date.getTime())) return "Nunca acessou"
+  const elapsed = Date.now() - date.getTime()
+  const time = date.toLocaleTimeString("pt-BR", { hour: "2-digit", minute: "2-digit" })
+  if (elapsed < 10 * MINUTE_MS) return "Último acesso: agora há pouco"
+  if (elapsed < HOUR_MS) return `Último acesso: há ${Math.floor(elapsed / MINUTE_MS)} min`
+  if (elapsed < DAY_MS) return `Último acesso: há ${Math.floor(elapsed / HOUR_MS)} h (${time})`
+  return `Último acesso: ${date.toLocaleDateString("pt-BR")} às ${time}`
 }
 
 function CredentialBox({ credential, onClose }: { credential: Credential; onClose: () => void }) {
@@ -400,12 +418,14 @@ export function UsersAdminPage() {
                                 >
                                   {ROLE_LABEL[user.role]}
                                 </span>
-                                {user.first_access ? (
-                                  <span className="text-tiny text-muted">Ainda não entrou</span>
-                                ) : null}
                               </div>
                               <div className="truncate text-small text-muted">{user.email}</div>
-                              <div className="text-tiny text-muted">Criado em {formatDate(user.created_at)}</div>
+                              <div className="text-tiny text-muted">
+                                <span className={cn(!user.last_access_at && "font-semibold text-text")}>
+                                  {formatLastAccess(user.last_access_at)}
+                                </span>
+                                {" · "}Criado em {formatDate(user.created_at)}
+                              </div>
                             </div>
                           )}
                           <div className="flex shrink-0 flex-wrap gap-2">
