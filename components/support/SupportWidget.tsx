@@ -15,6 +15,7 @@ import {
 } from "lucide-react"
 import { getJwtRoleId } from "@/lib/jwt"
 import { getStoredSession, isSessionValid } from "@/lib/session"
+import { PAYMENTS_ENABLED } from "@/lib/features"
 import {
   type SupportAck,
   type SupportAgentStatus,
@@ -134,6 +135,7 @@ const DEFAULT_QUICK_CHOICES: SupportBotState["options"] = [
   },
 ]
 
+const PAYMENT_QUICK_OPTION_IDS = new Set(["faq_planos", "faq_trial"])
 const CANONICAL_QUICK_OPTION_BY_ID = new Map(DEFAULT_QUICK_CHOICES.map((option) => [option.id, option]))
 
 const applyCanonicalQuickOptionCopy = (
@@ -1005,8 +1007,9 @@ export function SupportWidget() {
   }
 
   const currentOptions = botState?.options ?? []
-  const quickOptions =
+  const quickOptions = (
     currentOptions.length > 0 ? applyCanonicalQuickOptionCopy(currentOptions) : DEFAULT_QUICK_CHOICES
+  ).filter((option) => PAYMENTS_ENABLED || !PAYMENT_QUICK_OPTION_IDS.has(option.id))
   const canShowQuickChoices =
     !botState || botState.stage === "main_menu" || botState.stage === "triage_menu"
   const showChoices =

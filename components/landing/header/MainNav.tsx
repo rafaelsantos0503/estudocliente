@@ -142,6 +142,12 @@ export function MainNav() {
               label="Monitoramento"
               isActive={pathname.startsWith("/admin/monitoramento")}
             />
+            <NavItem
+              href="/admin/usuarios"
+              iconClass="fas fa-users-cog"
+              label="Usuários"
+              isActive={pathname.startsWith("/admin/usuarios")}
+            />
           </>
         ) : null}
       </ul>

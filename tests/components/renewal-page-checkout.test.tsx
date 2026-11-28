@@ -22,7 +22,13 @@ jest.mock("@/lib/http", () => ({
 }))
 
 jest.mock("next/navigation", () => ({
+  redirect: jest.fn(),
   useSearchParams: () => new URLSearchParams("email=qa.renovacao@estudo.local&reason=expired"),
+}))
+
+// A página de renovação só existe com a cobrança ligada.
+jest.mock("@/lib/features", () => ({
+  PAYMENTS_ENABLED: true,
 }))
 
 jest.mock("sonner", () => ({

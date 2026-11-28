@@ -21,6 +21,7 @@ import { CONTEST_WATCH_UPDATED_EVENT } from "@/lib/contest-watch"
 import {
   Award,
   BellRing,
+  UserCog,
   Bug,
   BookOpen,
   Briefcase,
@@ -161,6 +162,7 @@ const activeNavIconClassById: Record<string, string> = {
   "admin-analise-bugs": "text-[#7C3AED]",
   "admin-crm": "text-[#0EA5E9]",
   "admin-monitoramento": "text-[#F59E0B]",
+  "admin-usuarios": "text-[#14B8A6]",
 }
 
 function MobileBottomNavIcon({
@@ -640,6 +642,7 @@ export function LeftSidebar({ hideLeftSidebar = false }: LeftSidebarProps) {
     if (pathname.startsWith("/admin/analise-bugs")) return "admin-analise-bugs"
     if (pathname.startsWith("/admin/crm")) return "admin-crm"
     if (pathname.startsWith("/admin/monitoramento")) return "admin-monitoramento"
+    if (pathname.startsWith("/admin/usuarios")) return "admin-usuarios"
     return null
   }, [pathname])
 
@@ -746,6 +749,13 @@ export function LeftSidebar({ hideLeftSidebar = false }: LeftSidebarProps) {
           href: "/admin/monitoramento",
           icon: BellRing,
           iconColor: "text-[#F59E0B]",
+        },
+        {
+          id: "admin-usuarios",
+          label: "Usuários",
+          href: "/admin/usuarios",
+          icon: UserCog,
+          iconColor: "text-[#14B8A6]",
         },
         {
           id: "concursos",

@@ -30,6 +30,7 @@ import {
   Target,
 } from "lucide-react"
 import { toast } from "sonner"
+import { PAYMENTS_ENABLED } from "@/lib/features"
 
 const Spinner = ({ className }: { className?: string }) => (
   <span
@@ -712,6 +713,11 @@ export default function ProgressoPage() {
   }, [])
 
   const fetchQuotaSnapshot = useCallback(async (contestId: string | null) => {
+    if (!PAYMENTS_ENABLED) {
+      setQuotaContestId(contestId)
+      setQuotaLoading(false)
+      return
+    }
     const requestSeq = quotaRequestSeqRef.current + 1
     quotaRequestSeqRef.current = requestSeq
     setQuotaContestId(contestId)

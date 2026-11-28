@@ -26,6 +26,7 @@ import { Card, CardContent } from "@/components/ui/card"
 import { LoginDropdown } from "./LoginDropdown"
 import { LoginPageLayout } from "./LoginPageLayout"
 import styles from "./Login.module.css"
+import { PAYMENTS_ENABLED } from "@/lib/features"
 import type { LoginAlertState, LoginErrors } from "./LoginTypes"
 
 const AUTH_KEY = "qs_user_registered"
@@ -305,11 +306,13 @@ export function LoginMenu({ mode = "header", defaultRedirect }: LoginMenuProps) 
       })
 
       persistSession(response)
-      // Valida status de trial/assinatura antes de liberar a entrada no app.
-      await apiFetch<unknown>("/stats/quota", {
-        method: "GET",
-        cache: "no-store",
-      })
+      if (PAYMENTS_ENABLED) {
+        // Valida status de trial/assinatura antes de liberar a entrada no app.
+        await apiFetch<unknown>("/stats/quota", {
+          method: "GET",
+          cache: "no-store",
+        })
+      }
       clearRenewalContext()
       setRenewalBlock(null)
       const nomeCompleto = response.aluno?.nomeCompleto?.trim()

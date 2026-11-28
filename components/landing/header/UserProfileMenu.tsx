@@ -13,6 +13,7 @@ import {
 import { Button } from "@/components/ui/button"
 import { useTheme } from "@/hooks/use-theme"
 import { cn } from "@/lib/cn"
+import { PAYMENTS_ENABLED } from "@/lib/features"
 import {
   ChevronDown,
   ChevronLeft,
@@ -114,7 +115,7 @@ export function UserProfileMenu({
 }: UserProfileMenuProps) {
   const name = getDisplayName(user.name, user.planoAtual?.nome)
   const initials = getInitials(name)
-  const planRingClass = getPlanRingClass(user.planoAtual?.codigo)
+  const planRingClass = PAYMENTS_ENABLED ? getPlanRingClass(user.planoAtual?.codigo) : ""
   const isMobileVariant = variant === "mobile"
   const isSidebarVariant = variant === "sidebar"
   const isHeaderVariant = variant === "header"
@@ -130,7 +131,8 @@ export function UserProfileMenu({
   const shouldUseExpandedMobileSheet =
     mobileSettingsView === "subscription" && (isManagingPlan || settingsTab === "invoices")
   const mobileAvatarActive = isActive || isDropdownOpen
-  const planSummary = user.planoAtual?.nome ? `Plano ${user.planoAtual.nome}` : user.email || "Conta Estudo"
+  const planSummary =
+    PAYMENTS_ENABLED && user.planoAtual?.nome ? `Plano ${user.planoAtual.nome}` : user.email || "Conta Estudo"
   const mobileMenuSurfaceClass = isDarkTheme
     ? "z-[1400] w-[240px] overflow-hidden rounded-[14px] border border-border/90 bg-[color:var(--ds-surface-modal)] p-0 text-[14px] leading-5 shadow-[0_18px_40px_-10px_rgba(0,0,0,0.48),0_2px_8px_rgba(0,0,0,0.22)] backdrop-blur-none"
     : "z-[1400] w-[240px] overflow-hidden rounded-[14px] border border-black/5 bg-[rgba(245,245,247,0.86)] p-0 text-[14px] leading-5 shadow-[0_18px_40px_-10px_rgba(0,0,0,0.28),0_2px_6px_rgba(0,0,0,0.1)] backdrop-blur-[28px]"
@@ -301,20 +303,22 @@ export function UserProfileMenu({
               Meu perfil
             </DropdownMenuItem>
           */}
-          <DropdownMenuItem
-            onSelect={() => {
-              setMobileSettingsView("menu")
-              setIsSettingsOpen(true)
-            }}
-            className={cn(
-              isMobileVariant
-                ? `gap-3 rounded-none px-[14px] py-[11px] ${mobileMenuHoverClass}`
-                : "",
-            )}
-          >
-            <Settings className={cn("h-4 w-4", isDarkTheme && isMobileVariant ? "text-muted" : "")} />
-            <span className={cn(isDarkTheme && isMobileVariant ? "text-text" : "")}>Configurações</span>
-          </DropdownMenuItem>
+          {PAYMENTS_ENABLED ? (
+            <DropdownMenuItem
+              onSelect={() => {
+                setMobileSettingsView("menu")
+                setIsSettingsOpen(true)
+              }}
+              className={cn(
+                isMobileVariant
+                  ? `gap-3 rounded-none px-[14px] py-[11px] ${mobileMenuHoverClass}`
+                  : "",
+              )}
+            >
+              <Settings className={cn("h-4 w-4", isDarkTheme && isMobileVariant ? "text-muted" : "")} />
+              <span className={cn(isDarkTheme && isMobileVariant ? "text-text" : "")}>Configurações</span>
+            </DropdownMenuItem>
+          ) : null}
           <DropdownMenuItem
             onSelect={toggleTheme}
             closeOnSelect={false}

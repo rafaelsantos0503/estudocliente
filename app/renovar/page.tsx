@@ -2,7 +2,8 @@
 
 import Link from "next/link"
 import { useEffect, useMemo, useState } from "react"
-import { useSearchParams } from "next/navigation"
+import { redirect, useSearchParams } from "next/navigation"
+import { PAYMENTS_ENABLED } from "@/lib/features"
 import {
   ArrowRight,
   BarChart3,
@@ -282,6 +283,11 @@ const resolveBenefitIcon = (benefit: string, index: number): LucideIcon => {
 }
 
 export default function RenewalPage() {
+  if (!PAYMENTS_ENABLED) redirect("/")
+  return <RenewalPageContent />
+}
+
+function RenewalPageContent() {
   const searchParams = useSearchParams()
   const [plans, setPlans] = useState<PlanApi[]>([])
   const [billingPeriod, setBillingPeriod] = useState<BillingPeriod>("mensal")
