@@ -20,6 +20,7 @@ import { cn } from "@/lib/cn"
 import { getJwtSubject } from "@/lib/jwt"
 import { resolveImageThumbUrl, resolveImageUrl } from "@/lib/images"
 import { dispatchReviewQueueUpdatedEvent } from "@/lib/review-events"
+import { SPLIT_QUESTION_BANKS } from "@/lib/features"
 import { getStoredSession } from "@/lib/session"
 import {
   ANSWER_FEEDBACK_SOUND_STORAGE_KEY,
@@ -1284,6 +1285,7 @@ export default function QuestoesPage() {
   const timeoutHandledRef = useRef(false)
   const isSimulationMode = entryMode === "simulado"
   const backendAiGeneratedFilter = useMemo<"true" | "false" | null>(() => {
+    if (!SPLIT_QUESTION_BANKS) return null
     if (entryMode === "simulado") return "true"
     if (entryMode === "questoes") return "false"
     if (requestedEntryMode === "simulado") return "true"
@@ -2601,10 +2603,12 @@ export default function QuestoesPage() {
       page: "1",
       page_size: "1",
     })
-    // Modo "questoes" usa apenas banco não-gerado por IA.
-    params.set("is_ai_generated", "false")
-    // Alias para compatibilidade com contratos legados.
-    params.set("is_generated_ia", "false")
+    if (SPLIT_QUESTION_BANKS) {
+      // Modo "questoes" usa apenas banco não-gerado por IA.
+      params.set("is_ai_generated", "false")
+      // Alias para compatibilidade com contratos legados.
+      params.set("is_generated_ia", "false")
+    }
 
 
     apiFetch<QuestionsListResponse>(`/questions?${params.toString()}`, { method: "GET", cache: "no-store" })
@@ -2656,9 +2660,11 @@ export default function QuestoesPage() {
     if (selectedSubjectId) {
       params.set("subject_id", selectedSubjectId)
     }
-    params.set("is_ai_generated", "true")
-    // Alias para compatibilidade com contratos legados.
-    params.set("is_generated_ia", "true")
+    if (SPLIT_QUESTION_BANKS) {
+      params.set("is_ai_generated", "true")
+      // Alias para compatibilidade com contratos legados.
+      params.set("is_generated_ia", "true")
+    }
 
     apiFetch<QuestionsListResponse>(`/questions?${params.toString()}`, { method: "GET", cache: "no-store" })
       .then((response) => {
@@ -3171,7 +3177,7 @@ export default function QuestoesPage() {
     setFinalizedContestContext({ contestId: null, contestName: null })
     setSessionQuotaRemainingBudget(null)
 
-    const simulationOnlyPayload = isSimulationMode
+    const simulationOnlyPayload = isSimulationMode && SPLIT_QUESTION_BANKS
       ? {
           // Em simulado, a sessão deve buscar apenas questões geradas por IA.
           is_ai_generated: true,
