@@ -2448,7 +2448,7 @@ export default function QuestoesPage() {
       // Alias para compatibilidade com contratos legados.
       params.set("is_generated_ia", backendAiGeneratedFilter)
     }
-    const shouldRestrictToClosedContests = !isSimulationMode
+    const shouldRestrictToClosedContests = !isSimulationMode && SPLIT_QUESTION_BANKS
     if (shouldRestrictToClosedContests) {
       params.set("status", "closed")
     }

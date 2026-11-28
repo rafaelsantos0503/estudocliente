@@ -5,6 +5,7 @@ import { Button } from "@/components/ui/button"
 import { Card, CardContent } from "@/components/ui/card"
 import { Input } from "@/components/ui/input"
 import { cn } from "@/lib/cn"
+import { SPLIT_QUESTION_BANKS } from "@/lib/features"
 import { ApiError, apiFetch } from "@/lib/http"
 import { resolveImageThumbUrl, resolveImageUrl } from "@/lib/images"
 import {
@@ -516,11 +517,13 @@ export function QuestionsBankWorkspace({ onEnterQuestionsMode, onEnterSimulation
 
     const params = new URLSearchParams({
       mode: "questoes",
-      is_ai_generated: "false",
-      is_generated_ia: "false",
       page: "1",
       page_size: String(CONTESTS_PAGE_SIZE),
     })
+    if (SPLIT_QUESTION_BANKS) {
+      params.set("is_ai_generated", "false")
+      params.set("is_generated_ia", "false")
+    }
     if (debouncedContestSearch.trim().length > 0) params.set("q", debouncedContestSearch.trim())
 
     apiFetch<ContestPickerResponse>(`/public/contests/picker?${params.toString()}`, {
@@ -587,9 +590,11 @@ export function QuestionsBankWorkspace({ onEnterQuestionsMode, onEnterSimulation
       page: String(subjectsPage),
       page_size: String(FILTER_OPTIONS_PAGE_SIZE),
       mode: "questoes",
-      is_ai_generated: "false",
-      is_generated_ia: "false",
     })
+    if (SPLIT_QUESTION_BANKS) {
+      params.set("is_ai_generated", "false")
+      params.set("is_generated_ia", "false")
+    }
     if (selectedContestId) {
       params.set("contest_id", selectedContestId)
     }
@@ -655,9 +660,11 @@ export function QuestionsBankWorkspace({ onEnterQuestionsMode, onEnterSimulation
       page: String(examBoardsPage),
       page_size: String(FILTER_OPTIONS_PAGE_SIZE),
       mode: "questoes",
-      is_ai_generated: "false",
-      is_generated_ia: "false",
     })
+    if (SPLIT_QUESTION_BANKS) {
+      params.set("is_ai_generated", "false")
+      params.set("is_generated_ia", "false")
+    }
     if (selectedContestId) {
       params.set("contest_id", selectedContestId)
     }
@@ -722,9 +729,11 @@ export function QuestionsBankWorkspace({ onEnterQuestionsMode, onEnterSimulation
     const params = new URLSearchParams({
       page: String(questionPage),
       page_size: String(QUESTIONS_PAGE_SIZE),
-      is_ai_generated: "false",
-      is_generated_ia: "false",
     })
+    if (SPLIT_QUESTION_BANKS) {
+      params.set("is_ai_generated", "false")
+      params.set("is_generated_ia", "false")
+    }
 
     if (selectedContestId) params.set("contest_id", selectedContestId)
     if (debouncedQuestionSearch.trim().length > 0) params.set("q", debouncedQuestionSearch.trim())
