@@ -5,6 +5,7 @@ import { Clock, NotebookPen, Star, CheckCircle2, XCircle, Ellipsis, Scissors } f
 import { Button } from "@/components/ui/button"
 import { cn } from "@/lib/cn"
 import type { QuestionData, AttemptResult } from "@/components/questoes/QuestionCard"
+import { QuestionOriginBadge } from "@/components/questoes/QuestionOriginBadge"
 
 type SessionQuestionCardProps = {
   questionNumber: number
@@ -137,6 +138,7 @@ export function SessionQuestionCard({
               <span className="font-sans text-2xl font-bold text-foreground">{currentLabel}</span>
               <span className="text-muted-foreground">/</span>
               <span className="font-sans text-sm text-muted-foreground">{totalQuestions ?? "--"}</span>
+              <QuestionOriginBadge isAiGenerated={question?.is_ai_generated} />
               {showSubject && question?.subject?.name ? (
                 <span
                   title={question.subject.name}

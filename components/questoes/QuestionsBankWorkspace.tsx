@@ -6,6 +6,7 @@ import { Card, CardContent } from "@/components/ui/card"
 import { Input } from "@/components/ui/input"
 import { cn } from "@/lib/cn"
 import { SPLIT_QUESTION_BANKS } from "@/lib/features"
+import { QuestionOriginBadge } from "@/components/questoes/QuestionOriginBadge"
 import { ApiError, apiFetch } from "@/lib/http"
 import { resolveImageThumbUrl, resolveImageUrl } from "@/lib/images"
 import {
@@ -83,6 +84,7 @@ type QuestionListItem = {
   explanation_image_url?: string | null
   correct_option_id?: string | null
   difficulty?: string | null
+  is_ai_generated?: boolean | null
   exam_board?: { id: string; name: string } | null
   contest?: { id: string; title?: string | null; name?: string | null; image_url?: string | null } | null
   contest_title?: string | null
@@ -1512,6 +1514,7 @@ export function QuestionsBankWorkspace({ onEnterQuestionsMode, onEnterSimulation
                               >
                                 {difficulty.label}
                               </span>
+                              <QuestionOriginBadge isAiGenerated={question.is_ai_generated} />
                               {question.reference_year ? <span>• {question.reference_year}</span> : null}
                               {badge.icon ? (
                                 <span

@@ -96,6 +96,7 @@ type QuestionPayload = {
   correct_option_id?: string | null
   explanation?: string | null
   explanation_image_url?: string | null
+  is_ai_generated?: boolean | null
 }
 
 type SessionBufferedItem = {
@@ -5273,6 +5274,7 @@ export default function QuestoesPage() {
                             options: question.options,
                             subject: question.subject ?? null,
                             contest: question.contest ?? null,
+                            is_ai_generated: question.is_ai_generated ?? null,
                           }
                         : null
                     }

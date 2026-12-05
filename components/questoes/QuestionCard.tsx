@@ -23,6 +23,7 @@ export type QuestionData = {
   options: QuestionOption[]
   subject?: { id: string; name: string } | null
   contest?: { id: string; title: string } | null
+  is_ai_generated?: boolean | null
 }
 
 export type AttemptResult = {
